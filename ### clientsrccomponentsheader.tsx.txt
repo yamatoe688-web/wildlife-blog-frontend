@@ -1,0 +1,170 @@
+### client/src/components/header.tsx
+```typescript
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Search, Plus, Menu, Leaf, ChevronDown } from "lucide-react";
+
+export default function Header() {
+  const [location] = useLocation();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const categories = [
+    { href: "/?category=wildlife", label: "Wildlife" },
+    { href: "/?category=green-spaces", label: "Green Spaces" },
+    { href: "/?category=conservation", label: "Conservation" },
+  ];
+
+  const locations = [
+    { href: "/?search=torrance", label: "Torrance, CA" },
+    { href: "/?search=nagoya", label: "Nagoya, Japan" },
+    { href: "/?search=amsterdam", label: "Amsterdam, Netherlands" },
+    { href: "/?search=singapore", label: "Singapore" },
+    { href: "/?search=kenya", label: "Kenya" },
+    { href: "/?search=patagonia", label: "Patagonia" },
+    { href: "/?search=copenhagen", label: "Copenhagen, Denmark" },
+    { href: "/?search=madagascar", label: "Madagascar" },
+    { href: "/?search=costa rica", label: "Costa Rica" },
+    { href: "/?search=mumbai", label: "Mumbai, India" },
+    { href: "/?search=new zealand", label: "New Zealand" },
+  ];
+
+  return (
+    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2" data-testid="logo">
+            <Leaf className="text-forest text-2xl" />
+            <h1 className="text-xl font-serif font-semibold text-forest">WildLife Blog</h1>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <Link href="/" className="text-charcoal hover:text-forest font-medium transition-colors" data-testid="nav-home">
+              Home
+            </Link>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center text-charcoal hover:text-forest font-medium transition-colors" data-testid="nav-categories">
+                Categories
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {categories.map((category) => (
+                  <DropdownMenuItem key={category.href} asChild>
+                    <Link href={category.href} className="text-charcoal hover:text-forest" data-testid={`nav-category-${category.label.toLowerCase().replace(' ', '-')}`}>
+                      {category.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center text-charcoal hover:text-forest font-medium transition-colors" data-testid="nav-locations">
+                Locations
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {locations.map((location) => (
+                  <DropdownMenuItem key={location.href} asChild>
+                    <Link href={location.href} className="text-charcoal hover:text-forest" data-testid={`nav-location-${location.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
+                      {location.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </nav>
+
+          {/* Search & Actions */}
+          <div className="flex items-center space-x-4">
+            {/* Search */}
+            <div className="relative hidden lg:block">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-warm-gray h-4 w-4" />
+              <Input
+                type="text"
+                placeholder="Search posts..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-64 pl-10"
+                data-testid="header-search"
+              />
+            </div>
+            
+            {/* Write Post Button */}
+            <Link href="/editor">
+              <Button className="bg-forest text-white hover:bg-forest/90 font-medium" data-testid="button-write-post">
+                <Plus className="mr-2 h-4 w-4" />
+                Write Post
+              </Button>
+            </Link>
+
+            {/* Mobile Menu */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden" data-testid="mobile-menu-trigger">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px]">
+                <div className="flex flex-col space-y-4 mt-8">
+                  <Link href="/" className="text-lg font-medium text-charcoal hover:text-forest" data-testid="mobile-nav-home">
+                    Home
+                  </Link>
+                  
+                  <div className="border-b border-gray-200 pb-4">
+                    <p className="text-sm font-medium text-charcoal mb-2">Categories</p>
+                    {categories.map((category) => (
+                      <Link 
+                        key={category.href} 
+                        href={category.href} 
+                        className="block py-2 text-charcoal hover:text-forest"
+                        data-testid={`mobile-nav-category-${category.label.toLowerCase().replace(' ', '-')}`}
+                      >
+                        {category.label}
+                      </Link>
+                    ))}
+                  </div>
+                  
+                  <div className="border-b border-gray-200 pb-4">
+                    <p className="text-sm font-medium text-charcoal mb-2">Featured Locations</p>
+                    {locations.map((location) => (
+                      <Link 
+                        key={location.href} 
+                        href={location.href} 
+                        className="block py-2 text-charcoal hover:text-forest"
+                        data-testid={`mobile-nav-location-${location.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                      >
+                        {location.label}
+                      </Link>
+                    ))}
+                  </div>
+                  
+                  {/* Mobile Search */}
+                  <div className="pt-4 border-t border-gray-200">
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-warm-gray h-4 w-4" />
+                      <Input
+                        type="text"
+                        placeholder="Search posts..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="pl-10"
+                        data-testid="mobile-search"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,45 @@
+File Structure
+
+
+```
+wildlife-blog/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── header.tsx
+│   │   │   ├── hero.tsx
+│   │   │   ├── post-card.tsx
+│   │   │   ├── image-upload.tsx
+│   │   │   ├── rich-text-editor.tsx
+│   │   │   └── ui/ (shadcn/ui components)
+│   │   ├── pages/
+│   │   │   ├── home.tsx
+│   │   │   ├── editor.tsx
+│   │   │   ├── get-involved.tsx
+│   │   │   └── not-found.tsx
+│   │   ├── hooks/
+│   │   │   ├── use-mobile.tsx
+│   │   │   ├── use-toast.ts
+│   │   │   └── use-posts.tsx
+│   │   ├── lib/
+│   │   │   ├── queryClient.ts
+│   │   │   └── utils.ts
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── index.css
+│   └── index.html
+├── server/
+│   ├── index.ts
+│   ├── routes.ts
+│   ├── storage.ts
+│   └── vite.ts
+├── shared/
+│   └── schema.ts
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+├── vite.config.ts
+├── postcss.config.js
+├── components.json
+├── drizzle.config.ts
+└── replit.md
